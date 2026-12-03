@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e11">
+  <title>NovaP2P — P2P Marketplace</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>Nova<span class="accent">P2P</span></span></a>
+    <nav class="main-nav"><a class="active" href="#market">P2P bazarı</a><a href="#orders">Sifarişlər</a><a href="#how">Necə işləyir?</a></nav>
+    <div class="top-actions"><span class="demo-pill">SİMULYASİYA</span><button class="btn btn-outline" id="loginBtn">Daxil ol</button><button class="btn btn-yellow" id="registerBtn">Qeydiyyat</button></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menyunu aç">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> P2P MARKETPLACE • TEST MÜHİTİ</div>
+        <h1>Rəqəmsal aktivlər üçün<br><span class="accent">sadə P2P bazarı.</span></h1>
+        <p>Elanları müqayisə et, uyğun təklifi seç və sifariş prosesini təhlükəsiz demo mühitində sına.</p>
+        <div class="hero-actions"><a class="btn btn-yellow" href="#market">Elanlara bax <span>→</span></a><a class="btn btn-ghost" href="#how">Daha ətraflı</a></div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>Platforma göstəriciləri</span><span class="live-dot">● TEST</span></div>
+        <div class="metric-grid">
+          <div class="metric"><small>Demo elanlar</small><strong id="offerCount">06</strong><span>nümunə məlumat</span></div>
+          <div class="metric"><small>Aktiv sifarişlər</small><strong id="activeCount">02</strong><span>simulyasiya</span></div>
+          <div class="metric"><small>Ödəniş üsulları</small><strong>04</strong><span>nümunə siyahı</span></div>
+          <div class="metric"><small>İşləmə rejimi</small><strong class="green">Test</strong><span>real ödəniş yoxdur</span></div>
+        </div>
+        <div class="notice"><span>ⓘ</span> Bu versiya yalnız interfeys və sifariş axınının nümayişidir. Real pul və kripto köçürməsi etmir.</div>
+      </div>
+    </section>
+
+    <section class="market section" id="market">
+      <div class="section-head"><div><div class="eyebrow">P2P TİCARƏT</div><h2>Alış / Satış elanları</h2></div><button class="btn btn-outline" id="myOrdersBtn">Sifarişlərim <span>↗</span></button></div>
+      <div class="toolbar">
+        <div class="tabs" role="tablist"><button class="tab active" data-side="buy">Al</button><button class="tab" data-side="sell">Sat</button></div>
+        <label class="search"><span>⌕</span><input id="searchInput" placeholder="Satıcı və ya ödəniş üsulu axtar"></label>
+        <select id="currencyFilter" aria-label="Valyuta"><option value="all">Bütün valyutalar</option><option>AZN</option><option>USD</option><option>TRY</option></select>
+        <select id="paymentFilter" aria-label="Ödəniş üsulu"><option value="all">Bütün ödəniş üsulları</option><option>Bank köçürməsi</option><option>Card</option><option>Nağd</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Satıcı</th><th>Qiymət</th><th>Limitlər</th><th>Ödəniş üsulu</th><th>Elan</th><th></th></tr></thead>
+          <tbody id="offersBody"></tbody>
+        </table>
+        <div class="empty hidden" id="emptyState">Axtarışa uyğun elan tapılmadı.</div>
+      </div>
+      <p class="table-foot">Göstərilən qiymətlər və istifadəçi məlumatları uydurma test məlumatlarıdır.</p>
+    </section>
+
+    <section class="steps section" id="how">
+      <div class="eyebrow">NECƏ İŞLƏYİR?</div><h2>Üç addımda demo sifariş</h2>
+      <div class="step-grid">
+        <article class="step-card"><span class="step-no">01</span><div class="step-icon">⌕</div><h3>Elan seç</h3><p>Qiyməti, limitləri və ödəniş üsulunu müqayisə et.</p></article>
+        <article class="step-card"><span class="step-no">02</span><div class="step-icon">▤</div><h3>Sifariş yarat</h3><p>Test məbləğini daxil et və sifariş xülasəsinə bax.</p></article>
+        <article class="step-card"><span class="step-no">03</span><div class="step-icon">✓</div><h3>Statusu izlə</h3><p>Sifarişin demo statusunu bu brauzerdə yoxla.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span><span>Nova<span class="accent">P2P</span></span></a><span>© 2026 NovaP2P • Tədris və prototip məqsədlidir</span><span class="footer-note">Real maliyyə xidməti deyil</span></footer>
+
+  <div class="modal hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="Bağla">×</button>
+      <div class="eyebrow">DEMO SİFARİŞ</div><h2 id="modalTitle">Elan üzrə sifariş</h2>
+      <div class="offer-summary" id="offerSummary"></div>
+      <label class="field-label" for="amountInput">Test məbləği (AZN)</label>
+      <input class="field" id="amountInput" type="number" min="1" step="1" placeholder="Məsələn, 100">
+      <p class="form-hint">Bu məbləğ real ödəniş yaratmır və heç bir hesaba köçürülmür.</p>
+      <button class="btn btn-yellow full" id="createOrderBtn">Demo sifarişi yarat</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
